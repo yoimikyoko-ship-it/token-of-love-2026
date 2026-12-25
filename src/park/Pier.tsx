@@ -17,7 +17,13 @@ export function asset(name: string): string {
     urls.set(
       name,
       URL.createObjectURL(
-        new Blob([bytes], { type: name.endsWith('.jpg') ? 'image/jpeg' : 'model/gltf-binary' }),
+        new Blob([bytes], {
+          type: name.endsWith('.webp')
+            ? 'image/webp'
+            : name.endsWith('.jpg')
+              ? 'image/jpeg'
+              : 'model/gltf-binary',
+        }),
       ),
     );
   }
@@ -225,62 +231,129 @@ export function Pier(p: PierProps) {
   const [fail, setFail] = useState(false);
   const [generation, reset] = useState(0);
   const [lost, setLost] = useState(false);
+  const [lite, setLite] = useState(() => typeof WebGL2RenderingContext === 'undefined');
   useLayoutEffect(() => {
-    if (!lost || generation >= 2) return;
-    const id = window.setTimeout(() => {
-      setLost(false);
-      setFail(false);
-      reset((g) => g + 1);
-    }, 750);
-    return () => window.clearTimeout(id);
-  }, [lost, generation]);
+    if (lost || lite || fail) p.onReady();
+  }, [lost, lite, fail]);
+  const backup = fail || lite || lost;
   const fault = () => {
     setFail(true);
     p.onReady();
   };
   return (
     <div className="theatre" style={{ backgroundImage: 'url("' + asset('sky.jpg') + '")' }}>
-      <Safety key={generation} onFail={fault}>
-        <Canvas
-          onCreated={({ gl }) => {
-            const view = gl.domElement;
-            view.addEventListener('webglcontextlost', (e) => {
-              e.preventDefault();
-              if (view.isConnected) setLost(true);
-            });
-            view.addEventListener('webglcontextrestored', () => {
-              if (view.isConnected) setLost(false);
-            });
+      {!lite && !fail && (
+        <Safety key={generation} onFail={fault}>
+          <Canvas
+            onCreated={({ gl }) => {
+              const view = gl.domElement;
+              view.addEventListener('webglcontextlost', (e) => {
+                e.preventDefault();
+                if (view.isConnected) setLost(true);
+              });
+              view.addEventListener('webglcontextrestored', () => {
+                if (view.isConnected) setLost(false);
+              });
+            }}
+            dpr={generation ? 0.9 : [1, 1.4]}
+            shadows={generation ? false : 'percentage'}
+            camera={{ near: 0.045, far: 105, position: [0, 7.72, 24.8] }}
+            gl={{ antialias: !generation, alpha: true, powerPreference: 'high-performance' }}
+            fallback={<NoGL activate={() => setLite(true)} />}
+          >
+            <Studio theme={p.theme} />
+            <Dust still={p.reduced} gate={p.view === 'entry'} />
+            {p.view === 'entry' && (
+              <Suspense fallback={null}>
+                <Gate {...p} />
+              </Suspense>
+            )}
+            {p.view !== 'entry' && (
+              <Suspense fallback={null}>
+                <Gallery {...p} />
+              </Suspense>
+            )}
+          </Canvas>
+        </Safety>
+      )}
+      {backup && (
+        <ArchiveView
+          {...p}
+          retry={() => {
+            setLost(false);
+            setFail(false);
+            setLite(false);
+            reset((g) => g + 1);
           }}
-          dpr={generation ? 0.9 : [1, 1.4]}
-          shadows={generation ? false : 'percentage'}
-          camera={{ near: 0.045, far: 105, position: [0, 7.72, 24.8] }}
-          gl={{ antialias: !generation, alpha: true, powerPreference: 'high-performance' }}
-          fallback={<div>需要 WebGL 2</div>}
-        >
-          <Studio theme={p.theme} />
-          <Dust still={p.reduced} gate={p.view === 'entry'} />
-          {p.view === 'entry' && (
-            <Suspense fallback={null}>
-              <Gate {...p} />
-            </Suspense>
-          )}
-          {p.view !== 'entry' && (
-            <Suspense fallback={null}>
-              <Gallery {...p} />
-            </Suspense>
-          )}
-        </Canvas>
-      </Safety>
-      {(fail || (lost && generation >= 2)) && (
-        <div className="notice">
-          浏览器无法绘制 3D，请开启硬件加速或使用新版 Chrome。仍可通过下方按钮阅读。
-        </div>
+        />
       )}
     </div>
   );
 }
-
+function NoGL({ activate }: { activate: () => void }) {
+  useLayoutEffect(activate, []);
+  return null;
+}
+function ArchiveView(p: PierProps & { retry: () => void }) {
+  const start = useRef(0);
+  const num = p.chapters.length;
+  const offsets = p.view === 'scene' || num < 2 ? [0] : num === 2 ? [0, 1] : [-1, 0, 1];
+  const image = (name: string) => asset('postcards/' + name + '.webp');
+  return (
+    <div
+      className={'archiveView ' + p.view}
+      onPointerDown={(e) => (start.current = e.clientX)}
+      onPointerUp={(e) => {
+        const dx = e.clientX - start.current;
+        if (Math.abs(dx) < 35) return;
+        if (p.view === 'hub') p.onSelect(p.sel + (dx < 0 ? 1 : -1));
+        if (p.view === 'scene') p.onAct(dx < 0 ? 'SWIPE_LEFT' : 'SWIPE_RIGHT');
+      }}
+    >
+      {p.view === 'entry' ? (
+        <button
+          aria-label="开启电脑"
+          className="photoGate"
+          onClick={p.onStart}
+          style={{ backgroundImage: 'url("' + image('Gate') + '")' }}
+        />
+      ) : (
+        offsets.map((d) => {
+          const j = (p.sel + d + num) % num;
+          const name = rideName(p, p.chapters[j], j);
+          return (
+            <button
+              key={d}
+              aria-label={p.chapters[j].title}
+              className={'portrait offset' + d}
+              onClick={(e) => {
+                if (e.detail && Math.abs(e.clientX - start.current) > 35) return;
+                if (p.view === 'scene') p.onAct();
+                else if (d) p.onSelect(j);
+                else p.onOpen(j);
+              }}
+            >
+              <img
+                draggable="false"
+                key={name + '-' + p.act.phase + '-' + p.act.index + '-' + p.act.step}
+                src={image(name)}
+                alt=""
+              />
+            </button>
+          );
+        })
+      )}
+      {p.view === 'hub' && p.eggs && (
+        <button className="wishStar" aria-label="触碰星星" onClick={p.onEgg}>
+          ✦
+        </button>
+      )}
+      <button className="retryWeb" onClick={p.retry}>
+        轻量模式 · 重试 3D
+      </button>
+    </div>
+  );
+}
 const targets: Record<string, string> = {
   'first-connection': 'Turnstile',
   'our-year': 'Ferris_Base',

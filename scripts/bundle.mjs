@@ -11,10 +11,17 @@ const body = (ext) =>
 const js = body('.js').replace(/<\/script/gi, '<\\/script');
 if (files.filter((f) => f.endsWith('.js')).length !== 1) throw Error('Expected single JS bundle');
 const assets = Object.fromEntries(
-  ['park_hub.glb', 'rides.glb', 'sky.jpg'].map((n) => [
+  [
+    'park_hub.glb',
+    'rides.glb',
+    'sky.jpg',
+    ...readdirSync(resolve(dist, 'postcards'))
+      .filter((n) => n.endsWith('.webp'))
+      .map((n) => 'postcards/' + n),
+  ].map((n) => [
     n,
     'data:' +
-      (n.endsWith('.jpg') ? 'image/jpeg' : 'model/gltf-binary') +
+      (n.endsWith('.webp') ? 'image/webp' : n.endsWith('.jpg') ? 'image/jpeg' : 'model/gltf-binary') +
       ';base64,' +
       readFileSync(resolve(dist, n)).toString('base64'),
   ]),

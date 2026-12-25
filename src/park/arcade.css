@@ -1366,3 +1366,94 @@
     width: 62%;
   }
 }
+
+/* Original Cycles portraits keep the attractions operable after a GPU reset. */
+.archiveView {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#acc8f333, #ffd8e355);
+  isolation: isolate;
+}
+.theatre:has(.archiveView) > :not(.archiveView) {
+  visibility: hidden;
+}
+.park .photoGate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transform: none !important;
+}
+.park .portrait {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(56dvh, 52vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 16px 24px #82457830);
+}
+.park .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: popIn 0.49s;
+  pointer-events: none;
+}
+.park .offset-1 {
+  left: 13%;
+  scale: 0.7;
+  rotate: -5deg;
+}
+.park .offset1 {
+  left: 87%;
+  scale: 0.7;
+  rotate: 5deg;
+}
+.archiveView.scene .portrait {
+  top: 38%;
+  width: min(48dvh, 48vw);
+}
+.park .retryWeb,
+.park .wishStar {
+  position: absolute;
+  top: 14%;
+  right: 4%;
+  font-weight: 800;
+  font-size: 11px;
+  color: #67465c;
+  border: 2px solid #fff;
+  background: #fff1ebed;
+  border-radius: 25px;
+  padding: 5px 10px;
+}
+.park .wishStar {
+  top: 23%;
+  right: 26%;
+  color: white;
+  font-size: 26px;
+  background: linear-gradient(#fdd7aa, #ec7ba2);
+}
+@media (max-aspect-ratio: 1/1) {
+  .park .portrait {
+    width: 74vw;
+  }
+  .park .offset-1 {
+    left: 0;
+    scale: 0.5;
+  }
+  .park .offset1 {
+    left: 100%;
+    scale: 0.5;
+  }
+  .park .retryWeb {
+    top: auto;
+    bottom: 1%;
+    right: 3%;
+  }
+  .archiveView.scene .portrait {
+    width: 55vw;
+  }
+}
