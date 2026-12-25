@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "validate": "node scripts/validate.mjs",
     "pack": "node scripts/build-standalone.mjs",
-    "pack:demo": "node scripts/build-standalone.mjs --input examples/demo-data.json --theme eclipse --output examples/demo-eclipse.html"
+    "pack:demo": "node scripts/build-standalone.mjs --input examples/demo-data.json --theme carnival --output output/demo-carnival.html"
   },
   "dependencies": {
     "@react-three/fiber": "^9.4.0",

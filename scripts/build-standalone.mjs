@@ -23,7 +23,7 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv.slice(2));
 if (!args.input) {
   console.error(
-    'Usage: node scripts/build-standalone.mjs --input <memoir.json> [--theme eclipse|first-snow|letter|machine] [--output <out.html>]',
+    'Usage: node scripts/build-standalone.mjs --input <memoir.json> [--theme carnival] [--output <out.html>]',
   );
   process.exit(1);
 }
@@ -56,7 +56,7 @@ const aliases = new Map([
   ['eclipse', 'star-atlas'],
   ['first-snow', 'carnival'],
 ]);
-const skin = args.theme || report.meta.theme || 'eclipse';
+const skin = args.theme || report.meta.theme || 'carnival';
 const theme = aliases.get(skin) || skin;
 if (!['star-atlas', 'carnival', 'letter', 'machine'].includes(theme)) throw Error('Unknown theme');
 const template = fs.readFileSync(bundle, 'utf8');

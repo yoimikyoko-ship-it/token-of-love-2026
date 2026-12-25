@@ -405,7 +405,7 @@ export function validateAndNormalizeMemoir(rawInput: string): ValidationResult {
   if (new Set(normalizedChapters.map((c) => c.id)).size !== normalizedChapters.length)
     return { ok: false, errors: ['章节 id 重复，请使用不同的章节标识。'], warnings };
   const rawTheme = asStr(meta?.theme)?.toLowerCase();
-  const normalizedTheme: ThemeId = (rawTheme && THEME_ALIASES[rawTheme]) || 'star-atlas';
+  const normalizedTheme: ThemeId = (rawTheme && THEME_ALIASES[rawTheme]) || 'carnival';
 
   const normalizedMeta: MemoirReport['meta'] = {
     title: asStr(meta?.title),

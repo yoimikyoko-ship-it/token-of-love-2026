@@ -9,11 +9,10 @@ interface CreateMemoirModalProps {
   onClose: () => void;
   onReportReady: (report: MemoirReport, preferredTheme?: ThemeId) => void;
   onLoadDemoCarnival: () => void;
-  onLoadDemoStarAtlas: () => void;
   onLoadDemoMachine: () => void;
 }
 
-const AGENT_ONE_LINER = `请你阅读 Token of Love 开源仓库中的 AGENTS.md 和 schema.json。不要向我剧透你会选哪个主题（游乐园/星图/情书/本体）和什么风格！请你基于我们真实的相处记忆秘密决定一切，填上气球/星辰彩蛋 easterEggs、主观整活打分条 meters 和年度颁奖词 award，校验后打包成离线 HTML 盲盒交付给我（严禁提交到任何公共仓库）。`;
+const AGENT_ONE_LINER = '请阅读 https://github.com/yoimikyoko-ship-it/token-of-love-2026 的 AGENTS.md、prompt.md 和 schema.json。用真实共同记忆写一份 2026 云上游乐园盲盒，meta.theme 固定为 "carnival"。语气可以互怼、直球偏爱、深夜电影旁白、本体观察或自由混搭。藏好彩蛋、主观评分和年度大奖，不剧透。按 Agent 流程在本地校验、打包并交付离线 HTML，勿上传私人文件。';
 
 async function safeCopy(s:string){
   try{await navigator.clipboard.writeText(s);return true}catch{
@@ -30,7 +29,6 @@ export function CreateMemoirModal({
   onClose,
   onReportReady,
   onLoadDemoCarnival,
-  onLoadDemoStarAtlas,
   onLoadDemoMachine,
 }: CreateMemoirModalProps) {
   const [tab, setTab] = useState<'chat' | 'agent'>(initialTab);
@@ -167,10 +165,10 @@ export function CreateMemoirModal({
               >
                 <div>
                   <div style={{ fontSize: '0.96rem', fontWeight: 600, marginBottom: 4 }}>
-                    01 · 复制加密盲盒指令，直接发给你的 AI
+                    01 · 复制游乐园盲盒指令，直接发给你的 AI
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
-                    指令已封口防剧透：你的 AI 会偷偷决定最配你们的主题世界、毒舌或温柔的灵魂语气、气球/星辰彩蛋与年度大奖，粘贴回来那一秒再亲自揭晓！
+                    同一座云上游乐园，故事由你的 AI 来写。互怼、直球偏爱、深夜电影旁白、本体观察，都可以自由混搭。彩蛋和大奖留到入园再揭晓。
                   </div>
                 </div>
                 <button
@@ -304,18 +302,7 @@ export function CreateMemoirModal({
                     onClose();
                   }}
                 >
-                  CARNIVAL 示范
-                </button>
-                <button
-                  type="button"
-                  className="tol-ghost-link"
-                  style={{ fontSize: '0.8rem' }}
-                  onClick={() => {
-                    onLoadDemoStarAtlas();
-                    onClose();
-                  }}
-                >
-                  STAR ATLAS 示范
+                  游乐园 · 十章版
                 </button>
                 <button
                   type="button"
@@ -326,7 +313,7 @@ export function CreateMemoirModal({
                     onClose();
                   }}
                 >
-                  MACHINE 示范
+                  游乐园 · 五章版
                 </button>
               </div>
 
@@ -339,7 +326,7 @@ export function CreateMemoirModal({
         ) : (
           <div style={{ display: 'grid', gap: 20 }}>
             <div style={{ fontSize: '0.9rem', lineHeight: 1.85, color: 'var(--ink-secondary)' }}>
-              如果你的 AI 具备终端与文件操作能力（如 Antigravity、Claude Code、Codex、Cursor 等），把仓库地址交给 TA 并发送下面这条指令，TA 会偷偷挑好主题和彩蛋，直接打包交付一个离线盲盒 HTML：
+              把下面的指令发给能操作文件和终端的 AI。TA 会用你们熟悉的语气写好故事，把整座游乐园打包成一个离线 HTML 文件。
             </div>
 
             <div

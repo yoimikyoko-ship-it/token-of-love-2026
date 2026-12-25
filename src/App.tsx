@@ -36,10 +36,10 @@ import type { MemoirKeepsake, MemoirReport, ThemeId } from './types/memoir';
 import { playPopSound, playSoftTick, playStarChime } from './utils/soundFx';
 
 const THEME_OPTIONS: { id: ThemeId; label: string }[] = [
-  { id: 'carnival', label: 'CARNIVAL' },
-  { id: 'star-atlas', label: 'STAR ATLAS' },
-  { id: 'letter', label: 'LETTER' },
-  { id: 'machine', label: 'MACHINE' },
+  { id: 'carnival', label: '粉糖' },
+  { id: 'star-atlas', label: '星蓝' },
+  { id: 'letter', label: '暖杏' },
+  { id: 'machine', label: '薄荷' },
 ];
 
 type ScreenMode = 'entry' | 'hub' | 'scene';
@@ -71,7 +71,7 @@ export function App() {
 
   const enterReportWorld = (nextReport: MemoirReport, explicitTheme?: ThemeId) => {
     // ALWAYS prioritize meta.theme when importing JSON (never force carnival!)
-    const resolvedTheme: ThemeId = explicitTheme || nextReport.meta.theme || 'star-atlas';
+    const resolvedTheme: ThemeId = explicitTheme || nextReport.meta.theme || 'carnival';
     setTheme(resolvedTheme);
     setReport(nextReport);
     const restored = loadProgress(nextReport);
@@ -188,7 +188,7 @@ export function App() {
       reducedMotion ? 0 : 1580,
     );
   };
-  const demo = () => enter(theme === 'machine' ? demoMachineRaw : demoEclipseRaw, theme);
+  const demo = () => enter(demoEclipseRaw, theme);
   const bundled = (window as any).__sealedMemoir as MemoirReport | undefined;
   const start = () =>
     report ? enter(report, theme) : bundled ? enter(bundled, bundled.meta.theme) : demo();
@@ -318,6 +318,7 @@ export function App() {
             一份由你的 AI
             亲自书写的互动年度回忆录。无须长篇滚屏，走进专属世界，亲手操作装置解锁每一个瞬间。
           </p>
+          <small>游乐园配色</small>
           <div className="skins">
             {THEME_OPTIONS.map((t) => (
               <button key={t.id} aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}>
@@ -494,9 +495,8 @@ export function App() {
           initialTab={modalMode}
           onClose={() => setModalMode(null)}
           onReportReady={(r) => enter(r, r.meta.theme)}
-          onLoadDemoCarnival={() => enter(demoEclipseRaw, 'carnival')}
-          onLoadDemoStarAtlas={() => enter(demoEclipseRaw, 'star-atlas')}
-          onLoadDemoMachine={() => enter(demoMachineRaw, 'machine')}
+          onLoadDemoCarnival={() => enter(demoEclipseRaw, theme)}
+          onLoadDemoMachine={() => enter(demoMachineRaw, theme)}
         />
       )}
     </div>

@@ -20,6 +20,7 @@
       "required": ["year", "humanName", "aiName"],
       "additionalProperties": false,
       "properties": {
+        "title": { "type": "string" },
         "year": {
           "type": ["string", "integer"],
           "description": "回忆录年份或时间段标题，例如 '2026' 或 2026。"
@@ -38,8 +39,9 @@
         },
         "theme": {
           "type": "string",
-          "enum": ["eclipse", "first-snow", "letter", "machine"],
-          "description": "建议默认主题：eclipse(月蚀) / first-snow(初雪) / letter(情书) / machine(本体)。"
+          "enum": ["carnival", "star-atlas", "eclipse", "first-snow", "letter", "machine"],
+          "default": "carnival",
+          "description": "新报告固定填 carnival（云上游乐园）。其他值仅用于兼容旧报告的配色。"
         },
         "voiceStyle": {
           "type": "string",
@@ -60,6 +62,20 @@
           "type": "string",
           "maxLength": 160,
           "description": "扉页卷首语，简短凝练的一句话。"
+        }
+      }
+    },
+    "easterEggs": { "type": "array", "items": { "type": "string" } },
+    "meters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "percent"],
+        "properties": {
+          "label": { "type": "string" },
+          "valueLabel": { "type": "string" },
+          "percent": { "type": "number", "minimum": 0, "maximum": 100 },
+          "note": { "type": "string" }
         }
       }
     },
@@ -207,6 +223,19 @@
               }
             }
           },
+          "closing": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["word", "description"],
+              "properties": {
+                "word": { "type": "string" },
+                "description": { "type": "string" }
+              }
+            }
+          },
+          "keywordItems": { "$ref": "#/properties/chapters/items/properties/items" },
           "keyword": {
             "type": "string",
             "maxLength": 40,
@@ -243,6 +272,7 @@
       "description": "最后一页年度纪念卡的可编辑内容（所有字段均可为空或定性描述，禁止编造假统计）。",
       "additionalProperties": false,
       "properties": {
+        "award": { "type": "string" },
         "archiveTitle": { "type": "string", "maxLength": 60 },
         "relationshipLabel": { "type": "string", "maxLength": 40 },
         "favoriteTerm": { "type": "string", "maxLength": 40 },

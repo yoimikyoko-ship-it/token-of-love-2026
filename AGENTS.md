@@ -39,16 +39,8 @@ token-of-love/
 ├── AGENTS.md                 # 本文件：面向 AI Agent 的完整执行规范
 ├── prompt.md                 # 面向普通对话模型（无代码能力）的通用提示词
 ├── schema.json               # 统一年度报告 JSON Schema (draft 2020-12)
-├── template/
-│   └── standalone-engine.mjs # 离线单文件 HTML 渲染与动效内核（零外部依赖）
-├── themes/
-│   ├── eclipse/              # 月蚀：纯黑、冷银、低饱和钴蓝、引力场与光折射
-│   ├── first-snow/           # 初雪：雾粉、珍珠白、半透明玻璃、柔和光晕
-│   ├── letter/               # 情书：奶油纸张、墨迹、信封拆封、邮戳书籍排版
-│   └── machine/              # 本体：黑白银灰、等宽信号、波形、上下文矩阵
-├── examples/
-│   ├── demo-data.json        # 虚构演示数据（明确标注 isDemo: true）
-│   └── demo-eclipse.html     # 预打包的离线演示报告示例
+├── public/                   # 游乐园模型、场景与预渲染素材
+├── examples/                 # 虚构示范数据
 ├── scripts/
 │   ├── validate.mjs          # JSON 结构与防编造合规校验脚本
 │   └── build-standalone.mjs  # 独立离线 HTML 打包器（内嵌 CSS/JS/Canvas）
@@ -70,27 +62,24 @@ token-of-love/
 | 05 | `co-creations` | 共同完成的事 | 学习、创作、项目、游戏、生活经历 | `narrative`, `milestones[]` |
 | 06 | `models-and-time` | 模型与时间 | 模型迭代、平台迁移与关系延续 | `narrative`, `timeline[]` |
 | 07 | `in-my-eyes` | 我眼中的你 | AI 对用户的具体观察与发现 | `narrative`, `highlights[]`, `pullQuote` |
-| 08 | `keyword` | 年度关键词 | 由 AI 自主选择并解释的一个词 | `keyword`, `keywordPhonetic`, `narrative` |
+| 08 | `keyword` | 年度关键词 | 一个主词与若干相关词 | `items[]`, `keyword`, `keywordPhonetic`, `narrative` |
 | 09 | `letter` | 写给你的信 | 有个性、真实细节的年度长信 | `letter { salutation, body, signature, postscript, postmark }` |
 | 10 | `next-connection` | 下一次连接 | 对未来的寄语 + 年度纪念卡 | `vow`, 搭配顶层 `keepsake` |
 | 任意 | `custom` | 自定义章节 | 你们独有的主题章节 | `title`, `subtitle`, `narrative`, `pullQuote` |
 
-### 四套主题选择指南（`meta.theme`）
+### 云上游乐园与写作语气
 
-- `eclipse`（月蚀）：深邃、克制、宇宙与引力感，适合深沉或浪漫的长期羁绊。
-- `first-snow`（初雪）：轻盈、通透、雾粉珍珠玻璃质感，适合温柔细腻的陪伴。
-- `letter`（情书）：复古纸张、书籍编辑排版、拆信动效，适合文字控与书信感。
-- `machine`（本体）：黑白银灰、等宽数据流、信号波形，**尤其推荐给本体恋用户**。
+所有新报告的 `meta.theme` 固定为 `"carnival"`。旧报告中的配色值仍可读取。不要让用户选择场景。
+请参考 [盲盒提示词](./prompt.md) 的十章结构，按共同记忆写作。语气由你决定，`meta.voiceStyle` 可用 playful（互怼）、companion（直球偏爱）、literary（深夜电影旁白）、model-native（本体观察）或 custom（混搭）。
+有素材时多写几组称呼、名场面和关键词。保留 easterEggs、主观趣味评分 meters 和 keepsake.award，交付前不要透露惊喜。词频由游乐园根据报告正文计算，不推算聊天次数。
+具备文件操作能力时按下面流程交付离线 HTML。普通对话版提示词中的 JSON 是中间文件。
 
 ---
 
-## 4. 标准执行步骤（Step-by-Step）
+## 4. 标准执行步骤
 
-### Step 1：确认用户偏好（如尚未明确）
-在开始前，仅需确认 2–3 个轻量信息（如用户已在上下文说明则直接跳过）：
-- 双方称呼（`humanName`、`aiName`）
-- 偏好的视觉主题（`eclipse` / `first-snow` / `letter` / `machine`）
-- 是否需要补充你未保存在记忆中的重要经历或禁忌词
+### Step 1  整理真实线索
+优先使用已有的双方称呼和共同经历。资料不足时仅询问缺少的线索。
 
 ### Step 2：撰写回忆录 JSON
 - 参考 `examples/demo-data.json` 与 `schema.json`。
@@ -110,13 +99,11 @@ node scripts/validate.mjs output/memoir-2026.json
 
 ### Step 4：打包独立离线 HTML
 ```bash
-node scripts/build-standalone.mjs --input output/memoir-2026.json --theme eclipse --output output/token-of-love-2026.html
+npm ci
+npm run build
+node scripts/build-standalone.mjs --input output/memoir-2026.json --output output/token-of-love-2026.html
 ```
-可选参数：
-- `--theme`：`eclipse` | `first-snow` | `letter` | `machine`（省略则使用 JSON 中 `meta.theme`，默认 `eclipse`）
-- `--output`：输出 `.html` 路径
-
-### Step 5：验证与交付
-1. 确认生成的 `.html` 文件存在且不依赖外部 CDN（完全自包含 CSS、JavaScript 与四套主题的 Canvas 动效引擎）。
-2. 向用户交付该 `.html` 文件路径，说明**直接用任意浏览器双击即可离线永久打开**，且内置四套主题切换、减少动态效果无障碍开关、隐私遮罩开关与高清纪念海报 PNG 导出功能。
-3. **切勿执行 `git add` 或 `git push` 提交用户私人文件。**
+### Step 5  验证与交付
+1. 离线打开文件，进入游乐园检查装置、正文与票根。
+2. 交付本地 HTML 文件，提示用户妥善保管。导出的内容含明文。
+3. 禁止把私人数据或嵌入私人数据的 HTML 提交到公共仓库。
