@@ -259,7 +259,7 @@ export function Pier(p: PierProps) {
             shadows={generation ? false : 'percentage'}
             camera={{ near: 0.045, far: 105, position: [0, 7.72, 24.8] }}
             gl={{ antialias: !generation, alpha: true, powerPreference: 'high-performance' }}
-            fallback={<NoGL activate={() => setLite(true)} />}
+            fallback={<span>WebGL 2</span>}
           >
             <Studio theme={p.theme} />
             <Dust still={p.reduced} gate={p.view === 'entry'} />
@@ -289,10 +289,6 @@ export function Pier(p: PierProps) {
       )}
     </div>
   );
-}
-function NoGL({ activate }: { activate: () => void }) {
-  useLayoutEffect(activate, []);
-  return null;
 }
 function ArchiveView(p: PierProps & { retry: () => void }) {
   const start = useRef(0);
