@@ -227,11 +227,23 @@ class Safety extends Component<{ children: ReactNode; onFail: () => void }, { fa
     return this.state.fail ? null : this.props.children;
   }
 }
+// Some browsers expose the interface even when GPU contexts are disabled.
+function hasRenderer(){
+  try{
+    const probe=document.createElement('canvas');
+    probe.width=probe.height=2;
+    const gl=probe.getContext('webgl2',{powerPreference:'high-performance'});
+    if(!gl)return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch { return false }
+}
+const canStart3D=hasRenderer();
 export function Pier(p: PierProps) {
   const [fail, setFail] = useState(false);
   const [generation, reset] = useState(0);
   const [lost, setLost] = useState(false);
-  const [lite, setLite] = useState(() => typeof WebGL2RenderingContext === 'undefined');
+  const [lite, setLite] = useState(!canStart3D);
   useLayoutEffect(() => {
     if (lost || lite || fail) p.onReady();
   }, [lost, lite, fail]);
@@ -282,7 +294,7 @@ export function Pier(p: PierProps) {
           retry={() => {
             setLost(false);
             setFail(false);
-            setLite(false);
+            setLite(!hasRenderer());
             reset((g) => g + 1);
           }}
         />
