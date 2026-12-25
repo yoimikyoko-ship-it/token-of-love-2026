@@ -1,0 +1,66 @@
+/* THEME 01: ECLIPSE / 月蚀 — Deep Obsidian, Cold Silver & Cobalt Refraction */
+
+[data-theme='eclipse'] {
+  --bg-base: #04060b;
+  --bg-canvas: radial-gradient(ellipse 85% 65% at 74% 22%, #0e1a33 0%, #060912 46%, #020307 100%);
+  --ink-primary: #f0f4fc;
+  --ink-secondary: #b4c0d8;
+  --ink-muted: #707f9e;
+  --accent-text: #95bcf7;
+  --accent-line: #6d99e0;
+  --accent-solid: #e4eeff;
+  --accent-on-solid: #050914;
+  --accent-glow: rgba(102, 152, 236, 0.42);
+  --ghost-num-color: rgba(145, 185, 250, 0.055);
+
+  --hairline: rgba(186, 210, 248, 0.14);
+  --hairline-strong: rgba(186, 210, 248, 0.28);
+  --control-bg: rgba(8, 13, 25, 0.72);
+  --control-radius: 999px;
+  --panel-radius: 16px;
+  --chip-radius: 999px;
+  --input-radius: 10px;
+
+  --surface-panel: linear-gradient(155deg, rgba(16, 25, 46, 0.72) 0%, rgba(8, 12, 24, 0.64) 100%);
+  --quote-bg: rgba(109, 153, 224, 0.11);
+  --bubble-bg: rgba(132, 174, 242, 0.1);
+  --manuscript-bg: linear-gradient(170deg, rgba(14, 22, 40, 0.9) 0%, rgba(7, 11, 20, 0.94) 100%);
+  --modal-bg: #080d18;
+  --input-bg: rgba(15, 23, 40, 0.85);
+  --panel-shadow: 0 28px 72px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(210, 228, 255, 0.14);
+
+  --cta-bg: rgba(114, 160, 234, 0.16);
+  --cta-bg-hover: rgba(140, 182, 246, 0.28);
+  --cta-ink: #f3f7ff;
+  --cta-radius: 999px;
+
+  --seal-bg: radial-gradient(circle at 30% 30%, #2d4675, #0a1020);
+  --seal-ink: #dceaff;
+  --poster-surface: radial-gradient(circle at 84% 12%, #1a2d52 0%, #090f1d 52%, #04060c 100%);
+  --poster-border: rgba(154, 194, 255, 0.36);
+
+  --font-heading-en: var(--font-display-en);
+  --font-heading-cn: var(--font-serif-cn);
+  --font-body: var(--font-sans);
+  --font-prose: var(--font-serif-cn);
+  --font-meta: var(--font-mono);
+  --hero-brand-tracking: 0.04em;
+}
+
+[data-theme='eclipse'] .tol-glass-card::before,
+[data-theme='eclipse'] .tol-manuscript::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(175, 208, 255, 0.65), transparent);
+}
+
+[data-theme='eclipse'] .tol-keyword-giant {
+  background: linear-gradient(180deg, #ffffff 10%, #bed4f5 68%, #6e9ae0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

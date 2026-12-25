@@ -1,0 +1,67 @@
+/* THEME 02: STAR ATLAS / 宇宙星图 — Midnight Cobalt, Interactive Constellations & Astrolabe */
+
+[data-theme='star-atlas'] {
+  --bg-base: #040713;
+  --bg-canvas: radial-gradient(ellipse 88% 68% at 72% 20%, #102045 0%, #070d20 48%, #03050e 100%);
+  --ink-primary: #f1f5ff;
+  --ink-secondary: #b5c4e2;
+  --ink-muted: #6f81a8;
+  --accent-text: #8ec1ff;
+  --accent-line: #6aa4f5;
+  --accent-solid: linear-gradient(135deg, #dcebff 0%, #98c4ff 100%);
+  --accent-on-solid: #050a18;
+  --accent-glow: rgba(106, 164, 245, 0.45);
+  --ghost-num-color: rgba(142, 193, 255, 0.06);
+
+  --hairline: rgba(164, 202, 255, 0.16);
+  --hairline-strong: rgba(164, 202, 255, 0.32);
+  --control-bg: rgba(7, 14, 30, 0.74);
+  --control-radius: 999px;
+  --panel-radius: 16px;
+  --chip-radius: 999px;
+  --input-radius: 10px;
+
+  --surface-panel: linear-gradient(155deg, rgba(16, 29, 58, 0.72) 0%, rgba(7, 13, 28, 0.66) 100%);
+  --quote-bg: rgba(106, 164, 245, 0.12);
+  --bubble-bg: rgba(122, 178, 255, 0.11);
+  --manuscript-bg: linear-gradient(170deg, rgba(13, 24, 48, 0.9) 0%, rgba(6, 11, 24, 0.94) 100%);
+  --modal-bg: #070d1d;
+  --input-bg: rgba(13, 23, 44, 0.88);
+  --panel-shadow: 0 28px 72px -24px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(196, 224, 255, 0.18);
+
+  --cta-bg: linear-gradient(135deg, rgba(114, 170, 252, 0.24), rgba(146, 132, 246, 0.22));
+  --cta-bg-hover: linear-gradient(135deg, rgba(128, 184, 255, 0.38), rgba(164, 148, 255, 0.34));
+  --cta-ink: #f4f8ff;
+  --cta-radius: 999px;
+
+  --seal-bg: radial-gradient(circle at 32% 28%, #3c65b0, #0b1530);
+  --seal-ink: #e2efff;
+  --poster-surface: radial-gradient(circle at 82% 14%, #1a3366 0%, #091229 52%, #040712 100%);
+  --poster-border: rgba(154, 198, 255, 0.42);
+
+  --font-heading-en: var(--font-display-en);
+  --font-heading-cn: var(--font-serif-cn);
+  --font-body: var(--font-sans);
+  --font-prose: var(--font-serif-cn);
+  --font-meta: var(--font-mono);
+  --hero-brand-tracking: 0.04em;
+}
+
+[data-theme='star-atlas'] .tol-glass-card::before,
+[data-theme='star-atlas'] .tol-manuscript::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 214, 255, 0.72), transparent);
+}
+
+[data-theme='star-atlas'] .tol-keyword-giant {
+  background: linear-gradient(180deg, #ffffff 8%, #b9d8ff 64%, #7ca6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 44px rgba(106, 164, 245, 0.28);
+}

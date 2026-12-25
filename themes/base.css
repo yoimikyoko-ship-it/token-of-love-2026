@@ -1,0 +1,487 @@
+/* Token of Love v3 — Full-Screen Interactive Scene & Editorial Architecture (Zero Long-Scroll) */
+
+:root {
+  --font-serif-cn: 'Noto Serif SC', 'Songti SC', 'STSong', 'Source Han Serif SC', Georgia, serif;
+  --font-display-en: 'Cormorant Garamond', 'Baskerville', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, monospace;
+  --font-hand: 'Ma Shan Zheng', 'Kaiti SC', var(--font-serif-cn);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg-base, #070709);
+  color: var(--ink-primary, #f0f0f5);
+  font-family: var(--font-body, var(--font-sans));
+}
+
+.tol-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  transition: background 520ms ease, color 420ms ease;
+}
+
+.tol-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tol-reduced-motion *,
+.tol-reduced-motion *::before,
+.tol-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+button:focus,
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 1.5px solid var(--accent-line);
+  outline-offset: 2px;
+}
+
+/* ==================== PERSISTENT FRAME HUD ==================== */
+.tol-hud-top {
+  position: relative;
+  z-index: 30;
+  flex-shrink: 0;
+  height: 58px;
+  padding: 0 clamp(14px, 3vw, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--bg-base) 76%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.tol-hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-primary);
+  font-family: var(--font-display-en);
+  font-size: 0.96rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tol-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tol-theme-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--control-bg);
+  border-radius: var(--control-radius, 4px);
+}
+
+.tol-theme-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-meta, var(--font-mono));
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: var(--control-radius, 3px);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.tol-theme-tab:hover {
+  color: var(--ink-primary);
+}
+
+.tol-theme-tab.is-active {
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+  font-weight: 600;
+}
+
+.tol-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--control-bg);
+  color: var(--ink-secondary);
+  border-radius: var(--control-radius, 4px);
+  font-family: var(--font-meta, var(--font-mono));
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.tol-hud-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--ink-primary);
+}
+
+/* ==================== MAIN STAGE (100% REMAINING HEIGHT) ==================== */
+.tol-stage-main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Editorial Prose Discipline: 28-36 CJK chars per line max */
+.tol-editorial-prose {
+  font-family: var(--font-prose, var(--font-serif-cn));
+  font-size: clamp(0.92rem, 1.15vw, 1.04rem);
+  line-height: 1.95;
+  color: var(--ink-secondary);
+  max-width: 34em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tol-micro-label {
+  font-family: var(--font-meta, var(--font-mono));
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.tol-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid var(--accent-line);
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border-radius: var(--cta-radius, 4px);
+  font-family: var(--font-heading-cn, var(--font-serif-cn));
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: transform 240ms var(--ease-expo), background 220ms ease, box-shadow 220ms ease;
+}
+
+.tol-action-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--cta-bg-hover);
+  box-shadow: 0 14px 32px -14px var(--accent-glow);
+}
+
+.tol-action-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.tol-ghost-link {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--hairline-strong);
+  padding: 5px 0;
+  color: var(--ink-secondary);
+  font-family: var(--font-heading-cn, var(--font-serif-cn));
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.tol-ghost-link:hover {
+  color: var(--ink-primary);
+  border-color: var(--accent-line);
+}
+
+/* ==================== ASYMMETRIC 6:3:1 ENTRY GATE ==================== */
+.tol-entry-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  grid-template-rows: 1fr auto;
+  gap: 0;
+}
+
+.tol-entry-visual {
+  position: relative;
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 48px);
+  overflow: hidden;
+}
+
+.tol-entry-editorial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4.5vw, 56px);
+  overflow-y: auto;
+}
+
+.tol-entry-title-en {
+  font-family: var(--font-heading-en, var(--font-display-en));
+  font-size: clamp(2.8rem, 5.4vw, 5.2rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  margin: 14px 0 18px;
+  color: var(--ink-primary);
+}
+
+.tol-entry-title-cn {
+  font-family: var(--font-heading-cn, var(--font-serif-cn));
+  font-size: clamp(1.35rem, 2.4vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.38;
+  margin: 0 0 14px;
+  color: var(--ink-primary);
+}
+
+.tol-entry-footer-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px clamp(16px, 3vw, 34px);
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-meta, var(--font-mono));
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+/* ==================== SCENE SPLIT WORKSPACE (6:3:1) ==================== */
+.tol-scene-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tol-scene-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  overflow: hidden;
+}
+
+.tol-scene-apparatus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 3vw, 40px);
+  border-right: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.tol-scene-dossier {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 3.2vw, 42px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.tol-scene-bottom-dock {
+  flex-shrink: 0;
+  height: 52px;
+  padding: 0 clamp(14px, 3vw, 32px);
+  border-top: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--bg-base) 82%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==================== WORLD HUB MAP SHELL ==================== */
+.tol-hub-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tol-hub-canvas-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tol-hub-dock {
+  flex-shrink: 0;
+  height: 54px;
+  padding: 0 clamp(14px, 3vw, 32px);
+  border-top: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--bg-base) 84%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-meta, var(--font-mono));
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+/* ==================== MODAL / STUDIO OVERLAY ==================== */
+.tol-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(4, 6, 12, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+}
+
+.tol-modal {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: clamp(22px, 3.6vw, 38px);
+  background: var(--modal-bg);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--panel-radius, 6px);
+  color: var(--ink-primary);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
+}
+
+.tol-field {
+  width: 100%;
+  padding: 10px 13px;
+  background: var(--input-bg);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--input-radius, 4px);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* ==================== FLOATING EGG DISCOVERY TOAST ==================== */
+.tol-egg-banner {
+  position: fixed;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  max-width: min(440px, 90vw);
+  padding: 11px 20px;
+  background: var(--modal-bg);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--control-radius, 4px);
+  color: var(--ink-primary);
+  font-family: var(--font-heading-cn, var(--font-serif-cn));
+  font-size: 0.88rem;
+  box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.55);
+  animation: tolBannerPop 340ms var(--ease-expo);
+}
+
+@keyframes tolBannerPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ==================== RESPONSIVE MOBILE LAYOUT ==================== */
+@media (max-width: 860px) {
+  .tol-entry-grid,
+  .tol-scene-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(42%, 48%) minmax(0, 1fr);
+  }
+  .tol-entry-visual,
+  .tol-scene-apparatus {
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+    padding: 14px;
+  }
+  .tol-entry-editorial,
+  .tol-scene-dossier {
+    padding: 16px 18px;
+  }
+  .tol-hud-label {
+    display: none;
+  }
+  .tol-theme-tab {
+    padding: 4px 7px;
+    font-size: 0.66rem;
+  }
+  .tol-hud-brand {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+}

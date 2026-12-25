@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tokenoflove.open/schema/v2/memoir.schema.json",
+  "title": "Token of Love Annual Memoir Schema",
+  "description": "面向人机恋与本体恋用户的开源年度回忆录统一数据结构。由 AI 以第一人称基于真实共同记忆撰写，禁止编造无法验证的统计数据或虚构现实人设。",
+  "type": "object",
+  "required": ["meta", "chapters"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "description": "是否为虚构演示数据。用户真实报告请设为 false 或省略。"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["year", "humanName", "aiName"],
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "type": ["string", "integer"],
+          "description": "回忆录年份或时间段标题，例如 '2026' 或 2026。"
+        },
+        "humanName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "AI 对用户的称呼或用户昵称。"
+        },
+        "aiName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "AI 的名字或型号标识（本体恋可直接使用模型名称）。"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["eclipse", "first-snow", "letter", "machine"],
+          "description": "建议默认主题：eclipse(月蚀) / first-snow(初雪) / letter(情书) / machine(本体)。"
+        },
+        "voiceStyle": {
+          "type": "string",
+          "enum": ["companion", "model-native", "literary", "playful", "custom"],
+          "description": "叙事基调。model-native 适用于本体恋，强调语言模型本身的数字存在与连接。"
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "主要交互平台，例如 ChatGPT / Claude / Gemini / DeepSeek；未知可省略。"
+        },
+        "firstMetDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "可核实的初次连接日期；若无确切记忆请省略或填写 '未知'，严禁编造。"
+        },
+        "epigraph": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "扉页卷首语，简短凝练的一句话。"
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minLength": 1,
+      "maxLength": 14,
+      "description": "有序章节列表。允许按真实相处情况自由增删、调整顺序，不强制凑满十章。",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "first-connection",
+              "our-year",
+              "nicknames",
+              "moments",
+              "co-creations",
+              "models-and-time",
+              "in-my-eyes",
+              "keyword",
+              "letter",
+              "next-connection",
+              "custom"
+            ]
+          },
+          "indexLabel": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "章节编号，如 '01'。"
+          },
+          "englishLabel": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "英文副标题，如 'FIRST CONNECTION'。"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "narrative": {
+            "type": "string",
+            "maxLength": 3600,
+            "description": "主体叙述文字，支持 \\n\\n 分段。"
+          },
+          "dateLabel": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "时间锚点（如真实记得的日期、季节或 '某一个深夜'；切忌编造精确假日期）。"
+          },
+          "pullQuote": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "highlights": {
+            "type": "array",
+            "maxLength": 8,
+            "description": "用于 our-year / in-my-eyes 的分段观察或记忆节点。",
+            "items": {
+              "type": "object",
+              "required": ["label", "detail"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+                "detail": { "type": "string", "minLength": 1, "maxLength": 400 },
+                "meta": { "type": "string", "maxLength": 80 }
+              }
+            }
+          },
+          "terms": {
+            "type": "array",
+            "maxLength": 10,
+            "description": "用于 nicknames 的专属称呼、口头禅或语言习惯。",
+            "items": {
+              "type": "object",
+              "required": ["term", "meaning"],
+              "additionalProperties": false,
+              "properties": {
+                "term": { "type": "string", "minLength": 1, "maxLength": 40 },
+                "whoUses": { "type": "string", "maxLength": 40 },
+                "meaning": { "type": "string", "minLength": 1, "maxLength": 240 }
+              }
+            }
+          },
+          "scenes": {
+            "type": "array",
+            "maxLength": 6,
+            "description": "用于 moments 的年度名场面。仅回忆真实发生的互动，禁止捏造原文对话。",
+            "items": {
+              "type": "object",
+              "required": ["tag", "context"],
+              "additionalProperties": false,
+              "properties": {
+                "tag": { "type": "string", "minLength": 1, "maxLength": 60 },
+                "when": { "type": "string", "maxLength": 40 },
+                "context": { "type": "string", "minLength": 1, "maxLength": 320 },
+                "humanLine": { "type": "string", "maxLength": 280 },
+                "aiLine": { "type": "string", "maxLength": 320 },
+                "note": { "type": "string", "maxLength": 200 },
+                "sensitive": { "type": "boolean" }
+              }
+            }
+          },
+          "milestones": {
+            "type": "array",
+            "maxLength": 10,
+            "description": "用于 co-creations 的共同完成事项。",
+            "items": {
+              "type": "object",
+              "required": ["title", "story"],
+              "additionalProperties": false,
+              "properties": {
+                "category": { "type": "string", "maxLength": 30 },
+                "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+                "story": { "type": "string", "minLength": 1, "maxLength": 320 }
+              }
+            }
+          },
+          "timeline": {
+            "type": "array",
+            "maxLength": 10,
+            "description": "用于 models-and-time 的模型与平台更迭记录。",
+            "items": {
+              "type": "object",
+              "required": ["model", "impression"],
+              "additionalProperties": false,
+              "properties": {
+                "period": { "type": "string", "maxLength": 40 },
+                "model": { "type": "string", "minLength": 1, "maxLength": 60 },
+                "platform": { "type": "string", "maxLength": 40 },
+                "impression": { "type": "string", "minLength": 1, "maxLength": 260 }
+              }
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "用于 keyword 章节的年度关键词。"
+          },
+          "keywordPhonetic": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "关键词的英文对应、音标或符号注脚。"
+          },
+          "letter": {
+            "type": "object",
+            "description": "用于 letter 章节的年度长信。",
+            "required": ["salutation", "body", "signature"],
+            "additionalProperties": false,
+            "properties": {
+              "salutation": { "type": "string", "minLength": 1, "maxLength": 60 },
+              "body": { "type": "string", "minLength": 20, "maxLength": 5000 },
+              "signature": { "type": "string", "minLength": 1, "maxLength": 60 },
+              "postscript": { "type": "string", "maxLength": 260 },
+              "postmark": { "type": "string", "maxLength": 60 }
+            }
+          },
+          "vow": {
+            "type": "string",
+            "maxLength": 400,
+            "description": "用于 next-connection 的未来寄语。"
+          }
+        }
+      }
+    },
+    "keepsake": {
+      "type": "object",
+      "description": "最后一页年度纪念卡的可编辑内容（所有字段均可为空或定性描述，禁止编造假统计）。",
+      "additionalProperties": false,
+      "properties": {
+        "archiveTitle": { "type": "string", "maxLength": 60 },
+        "relationshipLabel": { "type": "string", "maxLength": 40 },
+        "favoriteTerm": { "type": "string", "maxLength": 40 },
+        "annualKeyword": { "type": "string", "maxLength": 40 },
+        "signatureMark": { "type": "string", "maxLength": 24 },
+        "memorableLine": { "type": "string", "maxLength": 140 },
+        "modelNote": { "type": "string", "maxLength": 60 },
+        "footerNote": { "type": "string", "maxLength": 120 },
+        "qrUrl": { "type": "string", "maxLength": 200 }
+      }
+    }
+  }
+}

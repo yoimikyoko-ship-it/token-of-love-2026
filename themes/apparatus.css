@@ -1,0 +1,271 @@
+/* Dedicated Interactive Mechanical Apparatus & Hub World Styles */
+
+/* ===== 1. ENTRY CENTERPIECE & HUB MAP NODES ===== */
+.tol-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tol-map-node {
+  cursor: pointer;
+  transition: transform 280ms var(--ease-expo);
+}
+
+.tol-map-node:hover .tol-node-halo {
+  opacity: 0.9;
+}
+
+.tol-node-pulse {
+  animation: tolNodePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes tolNodePulse {
+  0%, 100% { opacity: 0.24; }
+  50% { opacity: 0.65; }
+}
+
+/* Letter Collector's Flat-Lay Desk Grid */
+.tol-letterbox-grid {
+  width: 100%;
+  height: 100%;
+  padding: clamp(16px, 3vw, 36px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
+  align-content: center;
+  overflow-y: auto;
+}
+
+.tol-artifact-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 122px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-panel);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 260ms var(--ease-expo), border-color 200ms ease, box-shadow 240ms ease;
+}
+
+.tol-artifact-tile:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  border-color: var(--accent-line);
+  box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.35);
+}
+
+.tol-stamp-done {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 6px;
+  border: 1.5px solid var(--accent-line);
+  color: var(--accent-text);
+  font-family: var(--font-meta, var(--font-mono));
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  transform: rotate(-8deg);
+}
+
+/* ===== 2. MECHANICAL IGNITION SWITCH (Ch 01) ===== */
+.tol-ignition-btn {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-line);
+  background: var(--surface-panel);
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 320ms var(--ease-expo), box-shadow 320ms ease;
+}
+
+.tol-ignition-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 46px -8px var(--accent-glow);
+}
+
+.tol-ignition-btn.is-engaged {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 60px -4px var(--accent-glow);
+}
+
+/* ===== 3. 3D FLIPPABLE COLLECTIBLE CARD (Ch 03 & Ch 07) ===== */
+.tol-flip-scene {
+  perspective: 1100px;
+  width: min(320px, 82vw);
+  height: 224px;
+  cursor: pointer;
+}
+
+.tol-flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tol-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tol-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 22px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tol-flip-back {
+  transform: rotateY(180deg);
+  border-color: var(--accent-line);
+}
+
+/* ===== 4. PLAYABLE CLAW MACHINE (Ch 04) ===== */
+.tol-claw-cabinet {
+  width: min(490px, 94%);
+  border: 1.5px solid var(--hairline-strong);
+  background: var(--surface-panel);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tol-claw-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ===== 5. BLIND BOX TEAR STRIP (Ch 08) ===== */
+.tol-blindbox {
+  position: relative;
+  width: min(350px, 86vw);
+  border: 1.5px solid var(--accent-line);
+  background: var(--surface-panel);
+  overflow: hidden;
+}
+
+.tol-tear-strip {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 2px dashed var(--accent-line);
+  background: var(--quote-bg);
+  color: var(--accent-text);
+  font-family: var(--font-meta, var(--font-mono));
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 420ms var(--ease-expo), opacity 320ms ease;
+}
+
+.tol-tear-strip:hover {
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+}
+
+.tol-tear-strip.is-ripped {
+  transform: translateX(110%) rotate(4deg);
+  opacity: 0;
+}
+
+/* ===== 6. PAGINATED LETTER SANCTUARY (Ch 09) ===== */
+.tol-letter-sanctuary {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 36px);
+  overflow: hidden;
+}
+
+.tol-letter-page {
+  width: min(680px, 94vw);
+  max-height: calc(100dvh - 180px);
+  padding: clamp(24px, 4vw, 46px);
+  background: var(--manuscript-bg);
+  border: 1px solid var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+/* ===== 7. MECHANICAL TICKET PRINTER (Ch 10) ===== */
+.tol-printer-slot {
+  width: min(410px, 92vw);
+  height: 14px;
+  border: 1.5px solid var(--hairline-strong);
+  background: var(--bg-base);
+  position: relative;
+  z-index: 3;
+}
+
+.tol-ticket-stub {
+  width: min(390px, 88vw);
+  margin: -4px auto 0;
+  padding: 26px 24px 22px;
+  background: var(--poster-surface);
+  border: 1px solid var(--poster-border, var(--hairline-strong));
+  border-top: none;
+  color: var(--ink-primary);
+  position: relative;
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 8px),
+    96% 100%, 92% calc(100% - 8px), 88% 100%, 84% calc(100% - 8px),
+    80% 100%, 76% calc(100% - 8px), 72% 100%, 68% calc(100% - 8px),
+    64% 100%, 60% calc(100% - 8px), 56% 100%, 52% calc(100% - 8px),
+    48% 100%, 44% calc(100% - 8px), 40% 100%, 36% calc(100% - 8px),
+    32% 100%, 28% calc(100% - 8px), 24% 100%, 20% calc(100% - 8px),
+    16% 100%, 12% calc(100% - 8px), 8% 100%, 4% calc(100% - 8px), 0 calc(100% - 8px)
+  );
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+}
+
+.tol-ticket-stub.is-retracted {
+  transform: translateY(-88%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tol-souvenir-tray {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tol-souvenir-pip {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--hairline-strong);
+  transform: rotate(45deg);
+  transition: background 240ms ease, border-color 240ms ease;
+}
+
+.tol-souvenir-pip.is-collected {
+  background: var(--accent-line);
+  border-color: var(--accent-line);
+}

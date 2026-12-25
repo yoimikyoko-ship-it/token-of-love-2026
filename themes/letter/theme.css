@@ -1,0 +1,97 @@
+/* THEME 03: LETTER / 情书 — Archival Rag Stationery, Oxblood Ink & Vintage Stamps */
+
+[data-theme='letter'] {
+  --bg-base: #f2e9da;
+  --bg-canvas: linear-gradient(168deg, #f8f2e6 0%, #efe4d1 58%, #e7d9c2 100%);
+  --ink-primary: #271b14;
+  --ink-secondary: #584334;
+  --ink-muted: #8a725e;
+  --accent-text: #943429;
+  --accent-line: #943429;
+  --accent-solid: #943429;
+  --accent-on-solid: #fcf7ef;
+  --accent-glow: rgba(148, 52, 41, 0.28);
+  --ghost-num-color: rgba(148, 52, 41, 0.065);
+
+  --hairline: rgba(94, 65, 44, 0.18);
+  --hairline-strong: rgba(94, 65, 44, 0.34);
+  --control-bg: rgba(253, 249, 240, 0.88);
+  --control-radius: 4px;
+  --panel-radius: 6px;
+  --chip-radius: 4px;
+  --input-radius: 4px;
+
+  --surface-panel: rgba(254, 250, 242, 0.9);
+  --quote-bg: rgba(148, 52, 41, 0.06);
+  --bubble-bg: rgba(244, 234, 218, 0.82);
+  --manuscript-bg: #fdf9f0;
+  --modal-bg: #faf4e7;
+  --input-bg: #fffdf8;
+  --panel-shadow: 0 22px 48px -22px rgba(68, 42, 22, 0.22);
+
+  --cta-bg: #943429;
+  --cta-bg-hover: #79271e;
+  --cta-ink: #fcf7ef;
+  --cta-radius: 4px;
+
+  --seal-bg: radial-gradient(circle at 32% 28%, #ba493c, #7a2319);
+  --seal-ink: #faf0e0;
+  --poster-surface: linear-gradient(180deg, #fdf9f0 0%, #f2e7d4 100%);
+  --poster-border: rgba(112, 78, 52, 0.38);
+
+  --font-heading-en: var(--font-display-en);
+  --font-heading-cn: var(--font-serif-cn);
+  --font-body: var(--font-serif-cn);
+  --font-prose: var(--font-serif-cn);
+  --font-meta: var(--font-display-en);
+  --hero-brand-tracking: 0.03em;
+}
+
+[data-theme='letter'] .tol-root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.32;
+  background-image: radial-gradient(rgba(74, 52, 34, 0.16) 0.55px, transparent 0.55px);
+  background-size: 14px 14px;
+}
+
+[data-theme='letter'] .tol-manuscript {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(94, 67, 46, 0.07) 36px
+  );
+}
+
+[data-theme='letter'] .tol-letter-sign {
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+}
+
+[data-theme='letter'] .tol-postmark-stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 92px;
+  border: 2px dashed var(--accent-line);
+  padding: 6px;
+  color: var(--accent-text);
+  font-family: var(--font-display-en);
+  background: rgba(255, 252, 245, 0.94);
+  transform: rotate(3deg);
+}
+
+[data-theme='letter'] .tol-prose-dropcap::first-letter {
+  font-size: 2.6em;
+  float: left;
+  line-height: 0.92;
+  padding-right: 10px;
+  padding-top: 4px;
+  color: var(--accent-text);
+}

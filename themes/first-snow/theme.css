@@ -1,0 +1,59 @@
+/* THEME 02: FIRST SNOW / 初雪 — Mist Rose, Pearl White & Frosted Crystal Glass */
+
+[data-theme='first-snow'] {
+  --bg-base: #f4eef3;
+  --bg-canvas: linear-gradient(162deg, #fcfbfd 0%, #f3eaf1 46%, #e9dde6 100%);
+  --ink-primary: #291f28;
+  --ink-secondary: #5e4e5b;
+  --ink-muted: #8b7987;
+  --accent-text: #8c536c;
+  --accent-line: #a66c85;
+  --accent-solid: #8c536c;
+  --accent-on-solid: #ffffff;
+  --accent-glow: rgba(180, 122, 148, 0.32);
+  --ghost-num-color: rgba(166, 108, 133, 0.075);
+
+  --hairline: rgba(138, 98, 118, 0.16);
+  --hairline-strong: rgba(255, 255, 255, 0.92);
+  --control-bg: rgba(255, 255, 255, 0.64);
+  --control-radius: 999px;
+  --panel-radius: 26px;
+  --chip-radius: 999px;
+  --input-radius: 14px;
+
+  --surface-panel: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(250, 242, 247, 0.56) 100%);
+  --quote-bg: rgba(255, 255, 255, 0.68);
+  --bubble-bg: rgba(244, 232, 239, 0.72);
+  --manuscript-bg: rgba(255, 255, 255, 0.8);
+  --modal-bg: rgba(252, 249, 251, 0.97);
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --panel-shadow: 0 24px 60px -24px rgba(102, 68, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  --cta-bg: rgba(255, 255, 255, 0.82);
+  --cta-bg-hover: #ffffff;
+  --cta-ink: #2b1f29;
+  --cta-radius: 999px;
+
+  --seal-bg: linear-gradient(145deg, #ffffff, #e6d1dd);
+  --seal-ink: #7f4a61;
+  --poster-surface: linear-gradient(164deg, #ffffff 0%, #f7ecf2 52%, #ecdfe8 100%);
+  --poster-border: rgba(255, 255, 255, 0.96);
+
+  --font-heading-en: var(--font-display-en);
+  --font-heading-cn: var(--font-serif-cn);
+  --font-body: var(--font-sans);
+  --font-prose: var(--font-serif-cn);
+  --font-meta: var(--font-display-en);
+  --hero-brand-tracking: 0.05em;
+}
+
+[data-theme='first-snow'] .tol-hero-brand {
+  font-weight: 300;
+}
+
+[data-theme='first-snow'] .tol-keyword-giant {
+  background: linear-gradient(180deg, #5d3547 0%, #9b647d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

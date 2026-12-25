@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+export default async ({ p, shot, wait, click, fs }) => {
+  const waitfor = async (s) => p.locator(s).first().waitFor({ state: 'visible', timeout: 16000 });
+  const jump = async (j) => {
+    if (await p.locator('.unfolded').count()) await click('.fold');
+    if (await p.locator('.nav').count()) await click('.nav button');
+    await click('.rail button:nth-child(' + j + ')');
+    await click('#enterChapter');
+    await waitfor('.playText');
+    await wait(700);
+  };
+  await shot('playhome');
+  await click('#power');
+  await waitfor('#enterChapter');
+  await wait(1000);
+  await jump(3);
+  await shot('names');
+  assert.equal(await p.locator('.trinket').count(), 4);
+  for (let i = 1; i < 5; i++) {
+    await click('.trinket:nth-child(' + i + ')');
+    await wait(280);
+  }
+  await shot('namesOn');
+  await jump(8);
+  await shot('words');
+  assert((await p.locator('.trinket').count()) >= 3);
+  await click('.trinket:nth-child(2)');
+  await wait(680);
+  await shot('wordsOn');
+  await jump(2);
+  await shot('meters');
+  await click('.gauges button:nth-of-type(2)');
+  await wait(700);
+  await shot('metersOn');
+  await jump(6);
+  await shot('freq');
+  const b = await p.locator('.band input').boundingBox();
+  await p.mouse.move(b.x + 6, b.y + 15);
+  await p.mouse.down();
+  await p.mouse.move(b.x + b.width - 5, b.y + 15, { steps: 15 });
+  await p.mouse.up();
+  await wait(750);
+  await shot('freqOn');
+  assert((await p.locator('.tuner strong').innerText()).includes('106.8'));
+  await p.setViewportSize({ width: 390, height: 844 });
+  await shot('freqPhone');
+  await jump(2);
+  await shot('meterPhone');
+  await jump(8);
+  await shot('wordPhone');
+  await jump(3);
+  await click('.trinket');
+  await shot('namePhone');
+  console.log('PLAY PASS');
+};
